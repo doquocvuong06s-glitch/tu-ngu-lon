@@ -1,0 +1,33 @@
+{% extends 'lessons/base.html' %}
+
+{% block title %}Danh Sách Các Bài Học{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4 text-center text-dark border-bottom pb-2">📚 Tất Cả Bài Học</h2>
+    
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for lesson in lessons %}
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ lesson.title }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted small">{{ lesson.category.name }}</h6>
+                        
+                        <p class="card-text">{{ lesson.description|truncatechars:100 }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 pt-0">
+                        <a href="{% url 'lesson_detail' lesson.id %}" class="btn btn-outline-dark btn-sm stretched-link">
+                            Bắt đầu học &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info text-center" role="alert">
+                    Hiện chưa có bài học nào được xuất bản.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
